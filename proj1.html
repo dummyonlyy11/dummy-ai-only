@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow | Productivity Dashboard</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth; /* Smooth scrolling */
+    }
+
+    body {
+      background: #121212;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: #1f1f1f;
+      color: #ffffff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      transform: scale(1.1);
+    }
+
+    main {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      flex: 1;
+      min-width: 300px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .tasks ul, .goals ul {
+      list-style: none;
+      line-height: 1.8;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+      margin-right: 10px;
+      accent-color: #00ffcc;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+      resize: none;
+      font-family: inherit;
+      background: #121212;
+      color: #e0e0e0;
+    }
+
+    #newQuote {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00ffcc;
+      border: none;
+      color: #121212;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #newQuote:hover {
+      background: #00cca6;
+      transform: scale(1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      background: #1f1f1f;
+      color: #e0e0e0;
+      font-size: 0.9rem;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FocusFlow</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#notes">Notes</a>
+      <a href="#goals">Goals</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="card">
+      <h2>Welcome to FocusFlow 🖤</h2>
+      <p>Your minimalist productivity dashboard. Track your tasks, notes, and weekly goals efficiently!</p>
+    </section>
+
+    <section class="dashboard">
+      <div id="tasks" class="tasks card">
+        <h2>Today's Tasks ✅</h2>
+        <ul>
+          <li><input type="checkbox" /> Finish portfolio layout</li>
+          <li><input type="checkbox" /> Study HTML & CSS</li>
+          <li><input type="checkbox" /> Go for a walk</li>
+          <li><input type="checkbox" /> Read one chapter of a book</li>
+        </ul>
+      </div>
+
+      <div id="notes" class="notes card">
+        <h2>Quick Notes 📝</h2>
+        <textarea placeholder="Write something..."></textarea>
+      </div>
+    </section>
+
+    <section id="goals" class="goals card">
+      <h2>Weekly Goals 🎯</h2>
+      <ul>
+        <li>Build 3 new front-end projects</li>
+        <li>Upload portfolio to Google Sites</li>
+        <li>Stay consistent with coding</li>
+      </ul>
+    </section>
+
+    <section class="motivation card">
+      <h2>Daily Motivation 💡</h2>
+      <p id="quote">"Push yourself, because no one else is going to do it for you."</p>
+      <button id="newQuote">New Quote</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 FocusFlow | Designed by John Inso</p>
+  </footer>
+
+  <script>
+    const quotes = [
+      "Discipline beats motivation every time.",
+      "Small progress is still progress.",
+      "Focus on consistency, not perfection.",
+      "You are what you repeatedly do.",
+      "Dream big. Start small. Act now."
+    ];
+    const quoteText = document.getElementById("quote");
+    const btn = document.getElementById("newQuote");
+
+    btn.addEventListener("click", () => {
+      const random = Math.floor(Math.random() * quotes.length);
+      quoteText.textContent = quotes[random];
+    });
+  </script>
+</body>
+</html>

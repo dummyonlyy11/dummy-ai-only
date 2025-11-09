@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon 2048</title>
+<style>
+  body {background:#121212; display:flex; justify-content:center; align-items:center; height:100vh; font-family:'Poppins', sans-serif; flex-direction:column; color:#fff;}
+  h1{color:#00ffcc;}
+  #grid {
+    display:grid;
+    grid-template-columns: repeat(4,100px);
+    grid-template-rows: repeat(4,100px);
+    gap:10px;
+    margin-top:20px;
+  }
+  .cell {
+    background:#1f1f1f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2rem;
+    font-weight:bold;
+    border-radius:10px;
+    color:#00ffcc;
+  }
+</style>
+</head>
+<body>
+<h1>Neon 2048</h1>
+<div id="grid"></div>
+<script>
+const grid = document.getElementById('grid');
+let board = [];
+
+function init(){
+  board = Array(16).fill(0);
+  addRandom();
+  addRandom();
+  draw();
+}
+
+function draw(){
+  grid.innerHTML='';
+  board.forEach(num=>{
+    const cell = document.createElement('div');
+    cell.className='cell';
+    cell.textContent = num?num:'';
+    grid.appendChild(cell);
+  });
+}
+
+function addRandom(){
+  let empty = board.map((v,i)=>v===0?i:null).filter(v=>v!==null);
+  let pos = empty[Math.floor(Math.random()*empty.length)];
+  board[pos] = Math.random()<0.9?2:4;
+}
+
+function move(dir){
+  let rotated = false;
+  if(dir==='up'){ rotateLeft(); rotated=true;}
+  if(dir==='down'){ rotateRight(); rotated=true;}
+  if(dir==='right'){ mirror(); }
+
+  for(let i=0;i<4;i++){
+    let row = board.slice(i*4,i*4+4).filter(v=>v);
+    for(let j=0;j<row.length-1;j++){
+      if(row[j]===row[j+1]){row[j]*=2; row[j+1]=0;}
+    }
+    row = row.filter(v=>v);
+    while(row.length<4) row.push(0);
+    board.splice(i*4,4,...row);
+  }
+
+  if(dir==='up'){ rotateRight(); }
+  if(dir==='down'){ rotateLeft(); }
+  if(dir==='right'){ mirror(); }
+
+  addRandom();
+  draw();
+}
+
+function rotateLeft(){board=[0,4,8,12,1,5,9,13,2,6,10,14,3,7,11,15].map(i=>board[i]);}
+function rotateRight(){board=[12,8,4,0,13,9,5,1,14,10,6,2,15,11,7,3].map(i=>board[i]);}
+function mirror(){board=[3,2,1,0,7,6,5,4,11,10,9,8,15,14,13,12].map(i=>board[i]);}
+
+document.addEventListener('keydown', e=>{
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+    move(e.key.replace('Arrow','').toLowerCase());
+  }
+});
+
+init();
+</script>
+</body>
+</html>

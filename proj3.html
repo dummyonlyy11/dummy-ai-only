@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CookBook Pro | Interactive Recipe App</title>
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body {background:#121212; color:#e0e0e0; line-height:1.6; scroll-behavior: smooth;}
+  header {background:#1f1f1f; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100;}
+  header h1 {color:#ff9900;}
+  nav a {color:#e0e0e0; margin-left:20px; text-decoration:none; font-weight:500; transition:0.3s;}
+  nav a:hover {color:#ff9900; transform:scale(1.1);}
+  section {padding:80px 40px;}
+  .hero {text-align:center;}
+  .hero h2 {font-size:2.8rem; margin-bottom:20px; color:#ff9900;}
+  .hero p {font-size:1.2rem; margin-bottom:30px; color:#cccccc;}
+  .category-buttons {text-align:center; margin-bottom:40px;}
+  .category-buttons button {background:#ff9900; color:#121212; border:none; padding:10px 20px; margin:5px; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s;}
+  .category-buttons button:hover {background:#cc7a00; transform:scale(1.1);}
+  .recipes {display:flex; flex-wrap:wrap; gap:30px; justify-content:center;}
+  .recipe-card {background:#1f1f1f; border-radius:15px; padding:20px; width:250px; box-shadow:0 4px 12px rgba(0,0,0,0.7); transition:transform 0.3s, box-shadow 0.3s; cursor:pointer;}
+  .recipe-card:hover {transform:translateY(-5px); box-shadow:0 8px 20px rgba(255,153,0,0.5);}
+  .recipe-card img {width:100%; border-radius:10px; margin-bottom:10px;}
+  .recipe-card h3 {color:#ff9900; margin-bottom:10px;}
+  .recipe-details {display:none; margin-top:10px; font-size:0.9rem; color:#cccccc;}
+  .show {display:block;}
+  footer {background:#1f1f1f; text-align:center; padding:20px; margin-top:50px; border-top-left-radius:20px; border-top-right-radius:20px;}
+  footer a {color:#ff9900; margin:0 10px; text-decoration:none; transition:0.3s;}
+  footer a:hover {transform:scale(1.1);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CookBook Pro</h1>
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#recipes">Recipes</a>
+  </nav>
+</header>
+
+<section id="hero" class="hero">
+  <h2>Cook Smarter, Not Harder</h2>
+  <p>Discover, filter, and cook recipes interactively.</p>
+</section>
+
+<section id="categories">
+  <div class="category-buttons">
+    <button onclick="filterRecipes('all')">All</button>
+    <button onclick="filterRecipes('breakfast')">Breakfast</button>
+    <button onclick="filterRecipes('lunch')">Lunch</button>
+    <button onclick="filterRecipes('dinner')">Dinner</button>
+    <button onclick="filterRecipes('dessert')">Dessert</button>
+  </div>
+</section>
+
+<section id="recipes" class="recipes">
+  <!-- Recipe Cards -->
+  <div class="recipe-card" data-category="breakfast" onclick="toggleDetails(this)">
+    <img src="https://www.andy-cooks.com/cdn/shop/articles/20240619074934-andy-20cooks-20-20fluffy-20pancakes-20recipe_abeb50a7-5c13-40b9-a186-a10e3818b1c6.jpg?v=1719271389" alt="Pancakes">
+    <h3>Fluffy Pancakes</h3>
+    <div class="recipe-details">
+      <p>Ingredients: Flour, Eggs, Milk, Sugar</p>
+      <p>Instructions: Mix ingredients, cook on skillet, serve with syrup.</p>
+    </div>
+  </div>
+
+  <div class="recipe-card" data-category="lunch" onclick="toggleDetails(this)">
+    <img src="https://www.dinneratthezoo.com/wp-content/uploads/2020/12/grilled-chicken-salad-4.jpg" alt="Salad">
+    <h3>Grilled Chicken Salad</h3>
+    <div class="recipe-details">
+      <p>Ingredients: Chicken, Lettuce, Tomato, Dressing</p>
+      <p>Instructions: Grill chicken, mix with veggies, add dressing.</p>
+    </div>
+  </div>
+
+  <div class="recipe-card" data-category="dinner" onclick="toggleDetails(this)">
+    <img src="https://www.seriouseats.com/thmb/-KA2hwMofR2okTRndfsKtapFG4Q=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/__opt__aboutcom__coeus__resources__content_migration__serious_eats__seriouseats.com__recipes__images__2015__05__Anova-Steak-Guide-Sous-Vide-Photos15-beauty-159b7038c56a4e7685b57f478ca3e4c8.jpg" alt="Steak">
+    <h3>Garlic Butter Steak</h3>
+    <div class="recipe-details">
+      <p>Ingredients: Beef steak, Garlic, Butter</p>
+      <p>Instructions: Sear steak, add garlic butter, cook to desired doneness.</p>
+    </div>
+  </div>
+
+  <div class="recipe-card" data-category="dessert" onclick="toggleDetails(this)">
+    <img src="https://icecreambakery.in/wp-content/uploads/2024/12/Brownie-Recipe-with-Cocoa-Powder-1200x821.jpg" alt="Brownie">
+    <h3>Chocolate Brownie</h3>
+    <div class="recipe-details">
+      <p>Ingredients: Cocoa, Butter, Sugar, Eggs</p>
+      <p>Instructions: Mix ingredients, bake at 180°C for 25 mins.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 CookBook Pro | Follow us:</p>
+  <a href="#">Instagram</a>
+  <a href="#">YouTube</a>
+  <a href="#">GitHub</a>
+</footer>
+
+<script>
+  function toggleDetails(card) {
+    const details = card.querySelector('.recipe-details');
+    details.classList.toggle('show');
+  }
+
+  function filterRecipes(category) {
+    const cards = document.querySelectorAll('.recipe-card');
+    cards.forEach(card => {
+      if(category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

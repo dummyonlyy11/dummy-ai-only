@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TubeWave | Video Platform</title>
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body {background:#121212; color:#e0e0e0; line-height:1.5;}
+  header {background:#1f1f1f; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100;}
+  header h1 {color:#ffffff;}
+  .search-bar input {padding:8px 15px; border-radius:20px; border:none; width:250px;}
+  .container {display:flex; gap:20px; padding:20px;}
+  .sidebar {min-width:150px; background:#1f1f1f; border-radius:10px; padding:15px;}
+  .sidebar h3 {margin-bottom:10px; color:#ffffff;}
+  .sidebar button {display:block; width:100%; margin:5px 0; padding:8px; border:none; border-radius:8px; background:#2a2a2a; color:#e0e0e0; cursor:pointer; transition:0.3s;}
+  .sidebar button:hover {background:#ffffff; color:#121212;}
+  .videos {flex:1; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px;}
+  .video-card {background:#1f1f1f; border-radius:10px; overflow:hidden; cursor:pointer; transition: transform 0.3s;}
+  .video-card:hover {transform:scale(1.03);}
+  .video-card img {width:100%; display:block;}
+  .video-info {padding:10px;}
+  .video-info h4 {color:#ffffff; margin-bottom:5px; font-size:1rem;}
+  .video-info p {font-size:0.8rem; color:#bbbbbb;}
+  .modal {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:200;}
+  .modal-content {position:relative; width:80%; max-width:800px;}
+  .modal-content iframe {width:100%; height:450px; border:none; border-radius:10px;}
+  .close-btn {position:absolute; top:-10px; right:-10px; background:#ff0000; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold;}
+  footer {background:#1f1f1f; text-align:center; padding:15px; margin-top:30px; border-top-left-radius:15px; border-top-right-radius:15px;}
+  footer a {color:#ffffff; margin:0 10px; text-decoration:none;}
+  footer a:hover {color:#ff9900;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TubeWave</h1>
+  <div class="search-bar">
+    <input type="text" placeholder="Search videos...">
+  </div>
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <h3>Categories</h3>
+    <button onclick="filterVideos('all')">All</button>
+    <button onclick="filterVideos('music')">Music</button>
+    <button onclick="filterVideos('gaming')">Gaming</button>
+    <button onclick="filterVideos('education')">Education</button>
+    <button onclick="filterVideos('entertainment')">Entertainment</button>
+  </div>
+
+  <div class="videos">
+    <!-- Video Cards with real YouTube videos -->
+    <div class="video-card" data-category="music" onclick="openModal('https://www.youtube.com/embed/G3e-cpL7ofc')">
+      <img src="https://img.youtube.com/vi/G3e-cpL7ofc/hqdefault.jpg" alt="Top Hits 2025">
+      <div class="video-info">
+        <h4>HTML course</h4>
+        <p>Channel: MusicZone • 1M views</p>
+      </div>
+    </div>
+
+    <div class="video-card" data-category="education" onclick="openModal('https://www.youtube.com/embed/CQZxeoQeo5c')">
+      <img src="https://img.youtube.com/vi/CQZxeoQeo5c/hqdefault.jpg" alt="HTML & CSS Tutorial">
+      <div class="video-info">
+        <h4>Learn HTML & CSS</h4>
+        <p>Channel: CodeAcademy • 200K views</p>
+      </div>
+    </div>
+
+    <!-- Placeholder cards for Gaming & Entertainment -->
+    <div class="video-card" data-category="gaming" onclick="openModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Gaming Video">
+      <div class="video-info">
+        <h4>Rick roll</h4>
+        <p>Channel: GamerPro • 500K views</p>
+      </div>
+    </div>
+
+    <div class="video-card" data-category="entertainment" onclick="openModal('https://www.youtube.com/embed/tgbNymZ7vqY')">
+      <img src="https://img.youtube.com/vi/tgbNymZ7vqY/hqdefault.jpg" alt="Entertainment Video">
+      <div class="video-info">
+        <h4>Funniest Clips 2025</h4>
+        <p>Channel: LOLHub • 750K views</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="videoModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">X</button>
+    <iframe id="modalVideo" src="" allowfullscreen></iframe>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 TubeWave | Follow us:</p>
+  <a href="#">Twitter</a>
+  <a href="#">GitHub</a>
+  <a href="#">LinkedIn</a>
+</footer>
+
+<script>
+  const modal = document.getElementById('videoModal');
+  const modalVideo = document.getElementById('modalVideo');
+
+  function openModal(videoUrl){
+    modal.style.display = 'flex';
+    modalVideo.src = videoUrl;
+  }
+
+  function closeModal(){
+    modal.style.display = 'none';
+    modalVideo.src = '';
+  }
+
+  function filterVideos(category){
+    const videos = document.querySelectorAll('.video-card');
+    videos.forEach(video => {
+      if(category === 'all' || video.dataset.category === category){
+        video.style.display = 'block';
+      } else {
+        video.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

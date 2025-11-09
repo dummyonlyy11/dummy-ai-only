@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroNet AI | Landing Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: #1a1a1a;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+      color: #00ffcc;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 80px 40px;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #00ffcc;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #cccccc;
+    }
+
+    .hero .btn {
+      background: #00ffcc;
+      color: #0f0f0f;
+      padding: 12px 25px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .hero .btn:hover {
+      background: #00cca6;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #00ffcc;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .service-card {
+      background: #1a1a1a;
+      flex: 1;
+      min-width: 250px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,255,204,0.5);
+    }
+
+    .service-card h3 {
+      color: #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .feature-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .feature-item img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+
+    .feature-item .text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .feature-item .text h3 {
+      color: #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input, .contact-form textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: #e0e0e0;
+      font-family: inherit;
+    }
+
+    .contact-form button {
+      background: #00ffcc;
+      color: #0f0f0f;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #00cca6;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00ffcc;
+    }
+
+    footer {
+      background: #1a1a1a;
+      text-align: center;
+      padding: 20px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #00ffcc;
+      margin: 0 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>NeuroNet AI</h1>
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="hero" class="hero">
+  <h2>Empowering the Future with AI</h2>
+  <p>AI solutions for smarter businesses. Transform your workflow with our cutting-edge technology.</p>
+  <button class="btn">Get Started</button>
+  <button class="btn">Request Demo</button>
+</section>
+
+<section id="services">
+  <h2 style="text-align:center; margin-bottom:40px; color:#00ffcc;">Our Services</h2>
+  <div class="services">
+    <div class="service-card">
+      <h3>AI Analytics</h3>
+      <p>Get actionable insights from your data with our AI-powered analytics platform.</p>
+    </div>
+    <div class="service-card">
+      <h3>AI Automation</h3>
+      <p>Automate repetitive tasks and increase efficiency with intelligent automation.</p>
+    </div>
+    <div class="service-card">
+      <h3>AI Consulting</h3>
+      <p>Expert guidance to integrate AI solutions into your business processes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 style="text-align:center; margin-bottom:40px; color:#00ffcc;">Features</h2>
+  <div class="features">
+    <div class="feature-item">
+      <img src="https://via.placeholder.com/400x250.png?text=Feature+1" alt="Feature 1">
+      <div class="text">
+        <h3>Smart Predictions</h3>
+        <p>Our AI predicts trends and helps you make smarter business decisions in real-time.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="text">
+        <h3>Seamless Integration</h3>
+        <p>Easy integration with your existing software tools and workflows.</p>
+      </div>
+      <img src="https://via.placeholder.com/400x250.png?text=Feature+2" alt="Feature 2">
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 style="text-align:center; margin-bottom:40px; color:#00ffcc;">Contact Us</h2>
+  <form class="contact-form">
+    <input type="text" placeholder="Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 NeuroNet AI | Follow us:</p>
+  <a href="#">LinkedIn</a>
+  <a href="#">Twitter</a>
+  <a href="#">GitHub</a>
+</footer>
+
+</body>
+</html>
